@@ -1,0 +1,31 @@
+-- 1
+
+db.biblioteca.find({
+  status: { $ne: "PUBLISH" },
+  pageCount: { $lt: 300 }
+})
+
+-- 2
+
+db.biblioteca.find({
+  $and: [
+    { title: /MongoDB/i },
+    { title: /SQL Server/i }
+  ]
+})
+
+
+-- 3
+
+db.biblioteca.find({
+  isbn: /^18/
+})
+
+-- 4
+
+db.biblioteca.find({
+  $or: [
+    { longDescription: /java/i },
+    { longDescription: /mobile/i }
+  ]
+})
